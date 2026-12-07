@@ -1,0 +1,112 @@
+{
+  "dimensionsMm": {
+    "height": 47.600000000000001, 
+    "length": 280.0, 
+    "width": 105.0
+  }, 
+  "file": "gh-super-a-wb-01.glb", 
+  "format": "water-bomb-cmf-asset", 
+  "id": "super-a-waterbomb-sole", 
+  "orientation": {
+    "lateral": "+Z", 
+    "toe": "+X", 
+    "unit": "m", 
+    "up": "+Y"
+  }, 
+  "regions": [
+    {
+      "faceCount": 7680, 
+      "id": "midsole.shell", 
+      "label": "上下承托", 
+      "nodes": [
+        "cmf_midsole_shell"
+      ], 
+      "sourceParts": {
+        "C01": 3840, 
+        "C02": 3840
+      }
+    }, 
+    {
+      "faceCount": 632, 
+      "id": "midsole.heel", 
+      "label": "后跟水雷折", 
+      "nodes": [
+        "cmf_midsole_heel"
+      ], 
+      "sourceParts": {
+        "W01": 256, 
+        "W02": 256, 
+        "WB01": 60, 
+        "WB02": 60
+      }
+    }, 
+    {
+      "faceCount": 498, 
+      "id": "midsole.window", 
+      "label": "贯通孔与浅凹壁", 
+      "nodes": [
+        "cmf_midsole_window"
+      ], 
+      "sourceParts": {
+        "A01": 70, 
+        "F01": 220, 
+        "W01": 64, 
+        "W02": 64, 
+        "WB01": 40, 
+        "WB02": 40
+      }
+    }, 
+    {
+      "faceCount": 630, 
+      "id": "midsole.bridge", 
+      "label": "中足 A 字桥", 
+      "nodes": [
+        "cmf_midsole_bridge"
+      ], 
+      "sourceParts": {
+        "A01": 630
+      }
+    }, 
+    {
+      "faceCount": 2756, 
+      "id": "midsole.forefoot", 
+      "label": "前掌浅折面", 
+      "nodes": [
+        "cmf_midsole_forefoot"
+      ], 
+      "sourceParts": {
+        "F01": 2756
+      }
+    }, 
+    {
+      "faceCount": 4608, 
+      "id": "outsole.rubber", 
+      "label": "分段橡胶外底", 
+      "nodes": [
+        "cmf_outsole_rubber"
+      ], 
+      "sourceParts": {
+        "R01": 544, 
+        "R02": 512, 
+        "R03": 576, 
+        "R04": 480, 
+        "R05": 512, 
+        "R06": 544, 
+        "R07": 512, 
+        "R08": 416, 
+        "R09": 384, 
+        "R10": 128
+      }
+    }
+  ], 
+  "revision": "gh-super-a-wb-01", 
+  "sha256": "35e42d7aefeb76a62fb61fd0f97fa657416cb0cfc9ed9031c0108172c79aa85b", 
+  "source": {
+    "displacementMm": 0, 
+    "file": "SUPER A Waterbomb.gh", 
+    "rhinoVersion": "8.18.25098.11001", 
+    "sha256": "91fb81c1a1e2ed501d99dedf4bd3e39585924e54313e27a9788d3456d4e26f3b", 
+    "variant": "SUPER A 水雷折形态样板"
+  }, 
+  "version": 1
+}

@@ -1,0 +1,106 @@
+{
+  "dimensionsMm": {
+    "height": 47.600000000000001, 
+    "length": 280.0, 
+    "width": 105.0
+  }, 
+  "file": "gh-super-a-yoshimura-01.glb", 
+  "format": "water-bomb-cmf-asset", 
+  "id": "super-a-yoshimura-sole", 
+  "orientation": {
+    "lateral": "+Z", 
+    "toe": "+X", 
+    "unit": "m", 
+    "up": "+Y"
+  }, 
+  "regions": [
+    {
+      "faceCount": 7680, 
+      "id": "midsole.shell", 
+      "label": "上下承托", 
+      "nodes": [
+        "cmf_midsole_shell"
+      ], 
+      "sourceParts": {
+        "C01": 3840, 
+        "C02": 3840
+      }
+    }, 
+    {
+      "faceCount": 80, 
+      "id": "midsole.folds", 
+      "label": "桥脚过渡折面", 
+      "nodes": [
+        "cmf_midsole_folds"
+      ], 
+      "sourceParts": {
+        "Y01": 40, 
+        "Y02": 40
+      }
+    }, 
+    {
+      "faceCount": 70, 
+      "id": "midsole.window", 
+      "label": "贯通孔与浅凹壁", 
+      "nodes": [
+        "cmf_midsole_window"
+      ], 
+      "sourceParts": {
+        "A01": 70
+      }
+    }, 
+    {
+      "faceCount": 1050, 
+      "id": "midsole.bridge", 
+      "label": "中足 A 字桥", 
+      "nodes": [
+        "cmf_midsole_bridge"
+      ], 
+      "sourceParts": {
+        "A01": 1050
+      }
+    }, 
+    {
+      "faceCount": 496, 
+      "id": "midsole.forefoot", 
+      "label": "其余折面", 
+      "nodes": [
+        "cmf_midsole_forefoot"
+      ], 
+      "sourceParts": {
+        "Y01": 224, 
+        "Y02": 272
+      }
+    }, 
+    {
+      "faceCount": 4608, 
+      "id": "outsole.rubber", 
+      "label": "分段橡胶外底", 
+      "nodes": [
+        "cmf_outsole_rubber"
+      ], 
+      "sourceParts": {
+        "R01": 544, 
+        "R02": 512, 
+        "R03": 576, 
+        "R04": 480, 
+        "R05": 512, 
+        "R06": 544, 
+        "R07": 512, 
+        "R08": 416, 
+        "R09": 384, 
+        "R10": 128
+      }
+    }
+  ], 
+  "revision": "gh-super-a-yoshimura-01", 
+  "sha256": "5189f46c90025cc71884802a9fa3194b0496c9e67563bbce88d0ac805fa8d344", 
+  "source": {
+    "displacementMm": 0, 
+    "file": "SUPER A Yoshimura.gh", 
+    "rhinoVersion": "8.18.25098.11001", 
+    "sha256": "2f8463e2bbd949c8b6d1d036a5c0bd061a6ca8523594148ce707b8b26161551e", 
+    "variant": "SUPER A 吉村折形态样板"
+  }, 
+  "version": 1
+}

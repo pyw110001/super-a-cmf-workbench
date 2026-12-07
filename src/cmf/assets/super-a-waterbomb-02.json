@@ -1,0 +1,206 @@
+{
+  "dimensionsMm": {
+    "height": 116.1189,
+    "length": 280.0,
+    "width": 105.0
+  },
+  "file": "super-a-waterbomb-02.glb",
+  "format": "water-bomb-cmf-asset",
+  "id": "super-a-whole",
+  "orientation": {
+    "lateral": "+Z",
+    "toe": "+X",
+    "unit": "m",
+    "up": "+Y"
+  },
+  "regions": [
+    {
+      "faceCount": 7680,
+      "id": "midsole.shell",
+      "label": "上下承托",
+      "nodes": [
+        "cmf_midsole_shell"
+      ],
+      "sourceParts": {
+        "C01": 3840,
+        "C02": 3840
+      },
+      "kind": "sole"
+    },
+    {
+      "faceCount": 632,
+      "id": "midsole.folds",
+      "label": "后跟水雷折",
+      "nodes": [
+        "cmf_midsole_folds"
+      ],
+      "sourceParts": {
+        "W01": 256,
+        "W02": 256,
+        "WB01": 60,
+        "WB02": 60
+      },
+      "kind": "sole"
+    },
+    {
+      "faceCount": 498,
+      "id": "midsole.window",
+      "label": "贯通孔与浅凹壁",
+      "nodes": [
+        "cmf_midsole_window"
+      ],
+      "sourceParts": {
+        "A01": 70,
+        "F01": 220,
+        "W01": 64,
+        "W02": 64,
+        "WB01": 40,
+        "WB02": 40
+      },
+      "kind": "sole"
+    },
+    {
+      "faceCount": 1050,
+      "id": "midsole.bridge",
+      "label": "中足 A 字桥",
+      "nodes": [
+        "cmf_midsole_bridge"
+      ],
+      "sourceParts": {
+        "A01": 1050
+      },
+      "kind": "sole"
+    },
+    {
+      "faceCount": 2756,
+      "id": "midsole.forefoot",
+      "label": "其余折面",
+      "nodes": [
+        "cmf_midsole_forefoot"
+      ],
+      "sourceParts": {
+        "F01": 2756
+      },
+      "kind": "sole"
+    },
+    {
+      "faceCount": 4608,
+      "id": "outsole.rubber",
+      "label": "分段橡胶外底",
+      "nodes": [
+        "cmf_outsole_rubber"
+      ],
+      "sourceParts": {
+        "R01": 544,
+        "R02": 512,
+        "R03": 576,
+        "R04": 480,
+        "R05": 512,
+        "R06": 544,
+        "R07": 512,
+        "R08": 416,
+        "R09": 384,
+        "R10": 128
+      },
+      "kind": "sole"
+    },
+    {
+      "id": "upper.vamp",
+      "label": "前掌透气区",
+      "kind": "knit",
+      "nodes": [
+        "cmf_upper_vamp"
+      ],
+      "faceCount": 7512,
+      "filmNodes": [
+        "cmf_film_toe"
+      ],
+      "printNodes": [
+        "cmf_print_forefoot",
+        "cmf_print_vamp_mesh"
+      ]
+    },
+    {
+      "id": "upper.lateral",
+      "label": "外侧中足织片",
+      "kind": "knit",
+      "nodes": [
+        "cmf_upper_lateral"
+      ],
+      "faceCount": 4077,
+      "filmNodes": [
+        "cmf_film_lateral"
+      ]
+    },
+    {
+      "id": "upper.medial",
+      "label": "内侧中足织片",
+      "kind": "knit",
+      "nodes": [
+        "cmf_upper_medial"
+      ],
+      "faceCount": 4077,
+      "filmNodes": [
+        "cmf_film_medial"
+      ]
+    },
+    {
+      "id": "upper.heel",
+      "label": "后跟加密区",
+      "kind": "knit",
+      "nodes": [
+        "cmf_upper_heel"
+      ],
+      "faceCount": 7704,
+      "printNodes": [
+        "cmf_print_heel"
+      ]
+    },
+    {
+      "id": "upper.tongue",
+      "label": "鞋舌",
+      "kind": "knit",
+      "nodes": [
+        "cmf_upper_tongue"
+      ],
+      "faceCount": 4364
+    },
+    {
+      "id": "upper.collar",
+      "label": "鞋口包边与内衬",
+      "kind": "trim",
+      "nodes": [
+        "cmf_upper_lining",
+        "cmf_upper_binding",
+        "cmf_upper_tongue_binding"
+      ],
+      "faceCount": 5204
+    },
+    {
+      "id": "upper.laces",
+      "label": "鞋带",
+      "kind": "trim",
+      "nodes": [
+        "cmf_upper_laces"
+      ],
+      "faceCount": 5216
+    }
+  ],
+  "revision": "super-a-waterbomb-02",
+  "sha256": "9d603fa209c7d78308e3a36f20eb594463213e96dcbd0d0b2f27523007dac979",
+  "source": {
+    "displacementMm": 0,
+    "file": "SUPER A Waterbomb 02.gh",
+    "rhinoVersion": "8.18.25098.11001",
+    "sha256": "f4de84adf9f18993588a97337d550cab6efec7654335da975dd4bc9518d1cb46",
+    "variant": "SUPER A 水雷折形态样板"
+  },
+  "version": 2,
+  "assembly": {
+    "soleRevision": "gh-super-a-wb-02",
+    "soleSha256": "7b991e2da131506de7e78bab2b10af41c5a08be56691b315071793ad8eba5701",
+    "upperRevision": "super-a-upper-wb-01",
+    "referenceFile": "水雷折｜后跟缓冲设计-1.png",
+    "referencePages": "侧视与后跟特写；同济汇报 25–32"
+  }
+}

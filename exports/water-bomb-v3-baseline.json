@@ -1,0 +1,39 @@
+{
+  "format": "water-bomb-sole",
+  "version": 3,
+  "units": "mm",
+  "design": {
+    "preset": "staggered",
+    "sole": {
+      "length": 280,
+      "width": 105,
+      "margin": 4
+    },
+    "stack": {
+      "forefoot": 24,
+      "heel": 32
+    },
+    "perSide": 7,
+    "regions": {
+      "forefoot": {
+        "opening": 20,
+        "angle": 22,
+        "rib": 3.2
+      },
+      "midfoot": {
+        "opening": 20,
+        "angle": 22,
+        "rib": 3.2
+      },
+      "heel": {
+        "opening": 20,
+        "angle": 22,
+        "rib": 3.2
+      }
+    }
+  },
+  "baseline": null,
+  "displacement": 0,
+  "load": "uniform",
+  "selected": "L-H1"
+}

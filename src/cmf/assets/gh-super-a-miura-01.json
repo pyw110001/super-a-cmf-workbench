@@ -1,0 +1,112 @@
+{
+  "dimensionsMm": {
+    "height": 47.600000000000001, 
+    "length": 280.0, 
+    "width": 105.0
+  }, 
+  "file": "gh-super-a-miura-01.glb", 
+  "format": "water-bomb-cmf-asset", 
+  "id": "super-a-miura-sole", 
+  "orientation": {
+    "lateral": "+Z", 
+    "toe": "+X", 
+    "unit": "m", 
+    "up": "+Y"
+  }, 
+  "regions": [
+    {
+      "faceCount": 7680, 
+      "id": "midsole.shell", 
+      "label": "上下承托", 
+      "nodes": [
+        "cmf_midsole_shell"
+      ], 
+      "sourceParts": {
+        "C01": 3840, 
+        "C02": 3840
+      }
+    }, 
+    {
+      "faceCount": 5526, 
+      "id": "midsole.folds", 
+      "label": "前掌三浦折带", 
+      "nodes": [
+        "cmf_midsole_folds"
+      ], 
+      "sourceParts": {
+        "M01": 1854, 
+        "M02": 1836, 
+        "M03": 1836
+      }
+    }, 
+    {
+      "faceCount": 1068, 
+      "id": "midsole.window", 
+      "label": "贯通孔与浅凹壁", 
+      "nodes": [
+        "cmf_midsole_window"
+      ], 
+      "sourceParts": {
+        "A01": 70, 
+        "F01": 62, 
+        "M01": 206, 
+        "M02": 204, 
+        "M03": 204, 
+        "M04": 322
+      }
+    }, 
+    {
+      "faceCount": 1050, 
+      "id": "midsole.bridge", 
+      "label": "中足 A 字桥", 
+      "nodes": [
+        "cmf_midsole_bridge"
+      ], 
+      "sourceParts": {
+        "A01": 1050
+      }
+    }, 
+    {
+      "faceCount": 3604, 
+      "id": "midsole.forefoot", 
+      "label": "其余折面", 
+      "nodes": [
+        "cmf_midsole_forefoot"
+      ], 
+      "sourceParts": {
+        "F01": 706, 
+        "M04": 2898
+      }
+    }, 
+    {
+      "faceCount": 4608, 
+      "id": "outsole.rubber", 
+      "label": "分段橡胶外底", 
+      "nodes": [
+        "cmf_outsole_rubber"
+      ], 
+      "sourceParts": {
+        "R01": 544, 
+        "R02": 512, 
+        "R03": 576, 
+        "R04": 480, 
+        "R05": 512, 
+        "R06": 544, 
+        "R07": 512, 
+        "R08": 416, 
+        "R09": 384, 
+        "R10": 128
+      }
+    }
+  ], 
+  "revision": "gh-super-a-miura-01", 
+  "sha256": "e01b608dc93fd86d959f7bd08e94e8f98c4fbe0ed33e9ed2744d24bb203868fc", 
+  "source": {
+    "displacementMm": 0, 
+    "file": "SUPER A Miura.gh", 
+    "rhinoVersion": "8.18.25098.11001", 
+    "sha256": "49967e1ca0c5be4fafae6a4867652effd1970b1d928ff1774f545ead7d3acc1e", 
+    "variant": "SUPER A 三浦折形态样板"
+  }, 
+  "version": 1
+}

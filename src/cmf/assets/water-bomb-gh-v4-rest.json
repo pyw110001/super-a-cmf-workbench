@@ -1,0 +1,92 @@
+{
+  "dimensionsMm": {
+    "height": 34.200000000000003, 
+    "length": 280.0, 
+    "width": 105.0
+  }, 
+  "file": "water-bomb-gh-v4-rest.glb", 
+  "format": "water-bomb-cmf-asset", 
+  "id": "water-bomb-gh-v4-rest", 
+  "orientation": {
+    "lateral": "+Z", 
+    "toe": "+X", 
+    "unit": "m", 
+    "up": "+Y"
+  }, 
+  "regions": [
+    {
+      "faceCount": 14104, 
+      "id": "midsole.shell", 
+      "label": "中底外露折面", 
+      "nodes": [
+        "cmf_midsole_shell"
+      ], 
+      "sourceParts": {
+        "CENTRAL_SUPPORT": 1388, 
+        "HEEL_TRANSITION": 236, 
+        "L-F1": 224, 
+        "L-F2": 224, 
+        "L-F3": 224, 
+        "L-H1": 192, 
+        "L-H2": 224, 
+        "L-M1": 224, 
+        "L-M2": 224, 
+        "LOWER_CARRIER": 4580, 
+        "M-F1": 224, 
+        "M-F2": 236, 
+        "M-F3": 192, 
+        "M-H1": 224, 
+        "M-H2": 224, 
+        "M-M1": 224, 
+        "M-M2": 224, 
+        "TOE_TRANSITION": 236, 
+        "UPPER_CARRIER": 4580
+      }
+    }, 
+    {
+      "faceCount": 612, 
+      "id": "midsole.window", 
+      "label": "孔洞内壁", 
+      "nodes": [
+        "cmf_midsole_window"
+      ], 
+      "sourceParts": {
+        "L-F1": 44, 
+        "L-F2": 44, 
+        "L-F3": 44, 
+        "L-H1": 40, 
+        "L-H2": 44, 
+        "L-M1": 44, 
+        "L-M2": 44, 
+        "M-F1": 44, 
+        "M-F2": 48, 
+        "M-F3": 40, 
+        "M-H1": 44, 
+        "M-H2": 44, 
+        "M-M1": 44, 
+        "M-M2": 44
+      }
+    }, 
+    {
+      "faceCount": 4580, 
+      "id": "outsole.rubber", 
+      "label": "橡胶外底", 
+      "nodes": [
+        "cmf_outsole_rubber"
+      ], 
+      "sourceParts": {
+        "OUTSOLE_RUBBER": 4580
+      }
+    }
+  ], 
+  "revision": "gh-v4-rest-01", 
+  "sha256": "8468efb81a6e65f675689f33d3bf300d73d10febfb4fd7926a4bab54459c343f", 
+  "source": {
+    "displacementMm": 0, 
+    "file": "折纸鞋底 后跟替换与整底仿真.gh", 
+    "rhinoVersion": "8.18.25098.11001", 
+    "sha256": "1dee2501ba08c9931939680e4de85acc6c179ecba8d0508e83fbfe51d922e93b", 
+    "variant": "v4 原版"
+  }, 
+  "version": 1
+}

@@ -1,0 +1,61 @@
+.solid-panel .model-titlebar { gap: 8px; }
+.solid-panel .model-title { gap: 10px; }
+.solid-panel .model-title span { padding-left: 10px; }
+.solid-panel .view-buttons { gap: 5px; }
+.solid-panel .view-buttons .button { min-width: 48px; padding-inline: 9px; }
+.solid-panel .model-stage { background: #ded8ce; }
+
+.solid-inspector h2 { margin-bottom: 12px; }
+.solid-templates { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.solid-templates .template-button { grid-column: span 2; padding: 7px 8px; }
+.solid-templates .template-button:nth-child(n+4) { grid-column: span 3; }
+.solid-templates span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.solid-outline { margin-top: 12px; }
+.solid-outline summary { min-height: 39px; }
+.solid-outline .outline-fields { row-gap: 9px; }
+.solid-outline .number-box input { min-width: 0; }
+.solid-zone .section-title { margin-bottom: 8px; }
+.solid-zone .section-title h3 { margin: 0; }
+.solid-zone .zone-map { height: clamp(75px, 11vh, 105px); margin: 6px 0 8px; }
+.solid-zone .angle-row { margin-top: 9px; }
+.solid-block-select { margin-top: 12px; }
+.block-direction .angle-row { margin-top: 8px; }
+.block-direction-status {
+  display: flex; justify-content: space-between; align-items: center; gap: 4px;
+  min-height: 32px; margin-top: 4px;
+}
+.block-direction-status .button { min-height: 29px; padding-inline: 5px; font-size: 12px; }
+.solid-load { margin-bottom: 10px; }
+.solid-load select { width: min(220px,72%); }
+.solid-travel { margin-top: 20px; }
+.solid-warning {
+  margin: 0 0 10px; border: 1px solid #dcb3a2; border-radius: 6px; padding: 7px 9px;
+  background: #f8e6de; color: #7f2d21; font-size: 12px; line-height: 1.5;
+}
+.solid-comparison th { text-align: left; }
+.solid-comparison :is(th,td):nth-child(n+2) { text-align: center; }
+.solid-comparison tbody tr:last-child { background: #efe6da; }
+.solid-comparison td[colspan] { text-align: left; font-size: 11px; }
+.legacy-banner { flex-wrap: wrap; }
+@media (min-width:731px) and (max-width:1100px) {
+  .solid-panel .model-titlebar { flex-wrap: wrap; }
+  .solid-panel .view-buttons { flex-wrap: wrap; }
+  .solid-panel .view-buttons .button { min-height: 31px; }
+}
+@media (min-width:731px) and (max-height:780px) {
+  .app-shell:has(.solid-panel) .app-header { min-height: 67px; }
+  .app-shell:has(.solid-panel) .workspace { padding-top: 11px; padding-bottom: 9px; }
+  .solid-panel .model-titlebar { min-height: 53px; }
+  .solid-panel .model-stage { min-height: 410px; }
+  .solid-panel .readouts { min-height: 58px; }
+  .solid-inspector { padding-top: 12px; padding-bottom: 12px; }
+  .solid-inspector .outline-controls { margin-top: 9px; }
+  .solid-inspector .inspector-section { margin-top: 10px; padding-top: 10px; }
+  .solid-zone .zone-map { height: 62px; margin-block: 3px 6px; }
+
+}
+@media (max-width:470px) {
+  .solid-panel .model-titlebar { flex-wrap: wrap; gap: 8px; }
+  .solid-panel .view-buttons .button { padding-inline: 8px; min-width: 44px; }
+  .solid-templates span { font-size: 10px; }
+}
