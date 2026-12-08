@@ -6,7 +6,7 @@ import { MAX_PROJECT_BYTES } from "./cmf/cmfProject.ts";
 import { DESIGN_STAGES, WORKBENCH_MODES, type DesignStage, type Mode } from "./project.ts";
 export type { Mode } from "./project.ts";
 
-export type WorkbenchStage = DesignStage | "cmf";
+export type WorkbenchStage = DesignStage | "journey" | "cmf";
 export interface Notice { text:string; error?:boolean }
 
 export interface WorkbenchBindings {
@@ -25,7 +25,7 @@ interface ExportAction {
 }
 
 const EXPORT_ICON={svg:ScanLine,fold:FileJson,obj:FileBox,stl:FileBox,png:FileImage,csv:FileSpreadsheet};
-const STAGES=[...DESIGN_STAGES,{id:"cmf",label:"CMF 评审"}] as const;
+const STAGES=[{id:"journey",label:"设计演进"}, ...DESIGN_STAGES,{id:"cmf",label:"CMF 评审"}] as const;
 
 function FoldMark() {
   return (
@@ -96,7 +96,7 @@ export function WorkbenchShell({ mode,onMode,edition,footer,exports,onSave,notic
             onClick={()=>fileInput.current?.click()}><FolderOpen size={17}/><span>打开方案</span></button>
           <button className="button file-button" title="保存方案" aria-label="保存方案"
             onClick={onSave} disabled={!onSave}><Save size={17}/><span>保存方案</span></button>
-          <details className="export-menu" ref={exportMenu} onKeyDown={event=>{
+          {exports.length>0 && <details className="export-menu" ref={exportMenu} onKeyDown={event=>{
             if (event.key==="Escape" && exportMenu.current) exportMenu.current.open=false;
           }}>
             <summary className="button primary" aria-label="导出"><span>导出</span><ArrowRight size={16}/></summary>
@@ -109,7 +109,7 @@ export function WorkbenchShell({ mode,onMode,edition,footer,exports,onSave,notic
                 }}><Icon size={17}/>{label}</button>;
               })}
             </div>
-          </details>
+          </details>}
         </div>
       </header>
       <main className={"workspace workspace-staged"+(mode===null?" cmf-workspace":"")}>
@@ -118,7 +118,7 @@ export function WorkbenchShell({ mode,onMode,edition,footer,exports,onSave,notic
             {STAGES.map(stage=><button key={stage.id} type="button" aria-pressed={stages.active===stage.id}
               onClick={()=>stages.select(stage.id)}>{stage.label}</button>)}
           </div>
-          {stages.active!=="legacy" && stages.active!=="cmf" && <button className="button stage-sync" onClick={stages.sync}>
+          {(stages.active==="crease" || stages.active==="solid") && <button className="button stage-sync" onClick={stages.sync}>
             <span>同步鞋形至{stages.active==="solid"?"折纸草图":"实体调校"}</span><ArrowRight size={15}/>
           </button>}
         </div>

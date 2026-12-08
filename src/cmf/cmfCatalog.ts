@@ -1,6 +1,8 @@
 import { FOLD_NAMES, readCmfManifest, type CmfAsset, type ShoeFold } from "./cmfProject.ts";
 import waterbombUrl from "./assets/super-a-waterbomb-02.glb?url&inline";
 import waterbombManifest from "./assets/super-a-waterbomb-02.json";
+import wideWaterbombUrl from "./assets/super-a-waterbomb-02-h112.glb?url&inline";
+import wideWaterbombManifest from "./assets/super-a-waterbomb-02-h112.json";
 import miuraUrl from "./assets/super-a-miura-01.glb?url&inline";
 import miuraManifest from "./assets/super-a-miura-01.json";
 import yoshimuraUrl from "./assets/super-a-yoshimura-01.glb?url&inline";
@@ -26,8 +28,11 @@ export const FOLD_ENTRIES: readonly FoldEntry[] = [
   { key: "yoshimura", label: FOLD_NAMES.yoshimura, asset: loadAsset(yoshimuraManifest, yoshimuraUrl) },
 ];
 
+export const WIDE_WATERBOMB = loadAsset(wideWaterbombManifest, wideWaterbombUrl);
+
 export const CMF_ASSEMBLIES = [
   ...FOLD_ENTRIES.map(entry => entry.asset),
+  WIDE_WATERBOMB,
   loadAsset(previousWaterbombManifest, previousWaterbombUrl),
   loadAsset(oldAssemblyManifest, oldAssemblyUrl),
 ];

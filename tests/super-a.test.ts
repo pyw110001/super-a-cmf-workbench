@@ -6,6 +6,7 @@ import {
   attachSuperA, canAttachSuperA, cmfMaterialsCsv, newCmfProject,
   readCmfManifest, readCmfProject, writeCmfProject,
 } from "../src/cmf/cmfProject.ts";
+import { GH_TRACES, WATERBOMB_TRACES, findTrace, journeyDraftKey, locateJourney } from "../src/journey/journeyData.ts";
 
 const folder = new URL("../src/cmf/assets/", import.meta.url);
 function asset(name: string) {
@@ -118,7 +119,7 @@ const foldRevisions = [
   ["gh-super-a-yoshimura-01", "super-a-yoshimura-01"],
 ] as const;
 
-test("the three fold families retain their own GH sole and the identical upper buffers", () => {
+test("the three fold families and wider waist retain their GH sole and identical upper buffers", () => {
   const original = asset("super-a-waterbomb-01");
   const originalChunks = glbChunks(original.glb);
 
@@ -142,7 +143,7 @@ test("the three fold families retain their own GH sole and the identical upper b
   }
 
   const soleHashes = new Set<string>();
-  for (const [sourceId, assemblyId] of foldRevisions) {
+  for (const [sourceId, assemblyId] of [...foldRevisions, ["gh-super-a-wb-02-h112", "super-a-waterbomb-02-h112"]]) {
     const native = asset(sourceId), assembled = asset(assemblyId);
     const before = glbChunks(native.glb), after = glbChunks(assembled.glb);
     const count = native.manifest.regions.length;
@@ -158,7 +159,7 @@ test("the three fold families retain their own GH sole and the identical upper b
     assert.deepEqual(upperBytes(after, count), upperBytes(originalChunks, count));
     soleHashes.add(native.manifest.sha256);
   }
-  assert.equal(soleHashes.size, 3);
+  assert.equal(soleHashes.size, 4);
 });
 
 test("fold-specific A/B presets and attachments preserve the saved geometry", () => {
@@ -176,4 +177,80 @@ test("fold-specific A/B presets and attachments preserve the saved geometry", ()
     assert.equal(readCmfProject(JSON.parse(writeCmfProject(attached))).asset.manifest.revision, assembled.manifest.revision);
     assert.equal(cmfMaterialsCsv(attached).trim().split("\r\n").length, 27);
   }
+});
+
+test("GH trace spans are bound to the actual nodes and named parts of all four GLBs", () => {
+  for (const trace of GH_TRACES) {
+    const native = asset(trace.soleRevision);
+    const full = asset(trace.revision);
+    assert.equal(findTrace(full.manifest), trace);
+    assert.equal(createHash("sha256").update(full.glb).digest("hex"), trace.sha256);
+    assert.equal(createHash("sha256").update(native.glb).digest("hex"), trace.soleSha256);
+    const { json } = glbChunks(native.glb);
+    const mapping = JSON.parse(readFileSync(new URL(trace.soleRevision + ".json", folder), "utf8"));
+    const endByNode = new Map<string, number>();
+    assert.deepEqual(new Set(trace.ranges.map(range => range.part)), new Set(trace.feature.parts));
+    assert.ok(full.manifest.regions.some(region => region.id === trace.feature.editorRegion));
+    for (const range of trace.ranges) {
+      const region = mapping.regions.find((region: { id: string }) => region.id === range.region);
+      assert.equal(region.sourceParts[range.part], range.count);
+      assert.ok(region.nodes.includes(range.node));
+      const node = json.nodes.find((node: { name: string }) => node.name === range.node);
+      const primitive = json.meshes[node.mesh].primitives[0];
+      assert.equal(primitive.indices, undefined);
+      assert.ok(range.start >= (endByNode.get(range.node) ?? 0));
+      const end = range.start + range.count;
+      assert.ok(end * 3 <= json.accessors[primitive.attributes.POSITION].count);
+      endByNode.set(range.node, end);
+    }
+  }
+});
+
+test("the two GH window readings can be recovered from the exported triangles at the same station", () => {
+  const [baseline, wide] = WATERBOMB_TRACES;
+  assert.deepEqual(wide.rim, baseline.rim);
+  assert.notEqual(wide.soleSha256, baseline.soleSha256);
+  for (const trace of [baseline, wide]) {
+    const { json, binary } = glbChunks(asset(trace.soleRevision).glb);
+    const probe = trace.measurement!;
+    const x = probe.xMm / 1000, z = -probe.yMm / 1000;
+    const heights = (part: string) => trace.ranges.filter(range => range.part === part).flatMap(range => {
+      const node = json.nodes.find((node: { name: string }) => node.name === range.node);
+      const accessor = json.accessors[json.meshes[node.mesh].primitives[0].attributes.POSITION];
+      const start = (json.bufferViews[accessor.bufferView].byteOffset ?? 0) + (accessor.byteOffset ?? 0);
+      const intersections: number[] = [];
+      for (let face = range.start; face < range.start + range.count; face++) {
+        const vertex = (corner: number) => [0, 1, 2].map(axis => binary.readFloatLE(start + face * 36 + corner * 12 + axis * 4));
+        const [ax, ay, az] = vertex(0), [bx, by, bz] = vertex(1), [cx, cy, cz] = vertex(2);
+        const determinant = (bx - ax) * (cz - az) - (cx - ax) * (bz - az);
+        if (Math.abs(determinant) < 1e-12) continue;
+        const u = ((x - ax) * (cz - az) - (cx - ax) * (z - az)) / determinant;
+        const v = ((bx - ax) * (z - az) - (x - ax) * (bz - az)) / determinant;
+        if (u >= -1e-7 && v >= -1e-7 && u + v <= 1 + 1e-7) {
+          intersections.push(1000 * (ay + u * (by - ay) + v * (cy - ay)));
+        }
+      }
+      return intersections;
+    });
+    assert.ok(Math.abs(Math.min(...heights("W01")) - probe.upperMm) < 0.002);
+    assert.ok(Math.abs(Math.max(...heights("W02")) - probe.lowerMm) < 0.002);
+  }
+  assert.ok(Math.abs(wide.measurement!.clearanceMm - baseline.measurement!.clearanceMm - 0.54381) < 0.002);
+});
+
+test("linked projects retain the embedded wide GLB, step and both recipes", () => {
+  const nominal = asset("super-a-waterbomb-02");
+  const wide = asset("super-a-waterbomb-02-h112");
+  const project = newCmfProject(nominal);
+  project.variants.A.assignments["upper.vamp"].knit = { directionDeg: 39, relief: 0.8 };
+  project.variants.B.assignments["upper.heel"].print!.enabled = false;
+  assert.equal(journeyDraftKey(nominal), journeyDraftKey(wide));
+  assert.notEqual(journeyDraftKey(wide), journeyDraftKey(asset("super-a-waterbomb-01")));
+  const linked = locateJourney({ ...project, asset: wide }, "solid");
+  const saved = readCmfProject(JSON.parse(writeCmfProject(linked)));
+  assert.deepEqual(saved.journey, { fold: "waterbomb", feature: "heel-waist", step: "solid", editing: false });
+  assert.equal(saved.asset.glbBase64, wide.glbBase64);
+  assert.equal(saved.asset.manifest.sha256, wide.manifest.sha256);
+  assert.deepEqual(saved.variants, project.variants);
+  assert.equal(readCmfProject(JSON.parse(writeCmfProject(project))).journey, undefined);
 });

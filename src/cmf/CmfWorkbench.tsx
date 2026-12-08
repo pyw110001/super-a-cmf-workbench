@@ -119,15 +119,19 @@ function MaterialEditor({ region, assignment, stableKey, edit }: {
   </>;
 }
 
-export function CmfWorkbench({ project, onProject, bindings, assemblies, forms, onChooseForm }: {
+export function CmfWorkbench({ project, onProject, bindings, assemblies, forms, onChooseForm, initialRegion, initialVariant }: {
   project: CmfProject;
   onProject: Dispatch<SetStateAction<CmfProject>>;
   bindings: WorkbenchBindings;
   assemblies: readonly CmfAsset[];
   forms: readonly FoldEntry[];
   onChooseForm: (asset: CmfAsset) => void;
+  initialRegion?: string;
+  initialVariant?: VariantId;
 }) {
-  const [selection, setSelection] = useState({ variant: "A" as VariantId, region: firstRegion(project.asset.manifest.regions).id });
+  const [selection, setSelection] = useState({
+    variant: initialVariant ?? "A", region: initialRegion ?? firstRegion(project.asset.manifest.regions).id,
+  });
   const [importing, setImporting] = useState(false);
   const [shapeAsset, setShapeAsset] = useState<CmfAsset | null>(null);
   const [state, setState] = useState<{ key: string; error?: string } | null>(null);
@@ -226,7 +230,8 @@ export function CmfWorkbench({ project, onProject, bindings, assemblies, forms, 
   }
 
   function save() {
-    download(prefix + ".json", writeCmfProject(project), "application/json");
+    const saved = project.journey ? { ...project, journey: { ...project.journey, variant, editorRegion: region.id } } : project;
+    download(prefix + ".json", writeCmfProject(saved), "application/json");
     bindings.setNotice({ text: "已保存 A/B 方案和 GLB，可离线重开。" });
   }
 
@@ -296,7 +301,8 @@ export function CmfWorkbench({ project, onProject, bindings, assemblies, forms, 
       </div>
       <nav className="cmf-fold-nav" aria-label="折纸构型">
         {forms.map(form => <button type="button" className="button" key={form.key}
-          aria-pressed={!compareForms && manifest.sha256 === form.asset.manifest.sha256}
+          aria-pressed={!compareForms && (manifest.sha256 === form.asset.manifest.sha256 ||
+            project.journey?.fold === form.key)}
           onClick={() => chooseForm(form.asset)}>{form.label}</button>)}
         <button type="button" className="button cmf-compare-forms" aria-pressed={compareForms}
           onClick={() => {

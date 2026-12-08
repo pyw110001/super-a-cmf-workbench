@@ -117,12 +117,24 @@ export interface CmfVariant {
   assignments: Record<string, CmfAssignment>;
 }
 
+export type JourneyStep = "sketch" | "solid" | "cmf";
+
+export interface JourneyBookmark {
+  fold: ShoeFold;
+  feature: string;
+  step: JourneyStep;
+  editing: boolean;
+  variant?: VariantId;
+  editorRegion?: string;
+}
+
 export interface CmfProject {
   format: typeof CMF_FORMAT;
   version: 1 | 2;
   asset: CmfAsset;
   variants: Record<VariantId, CmfVariant>;
   view: CmfView;
+  journey?: JourneyBookmark;
 }
 
 const SHA256 = /^[a-f0-9]{64}$/;
@@ -293,7 +305,8 @@ export function shoeFold(manifest: CmfManifest): ShoeFold | undefined {
   const revision = manifest.assembly?.soleRevision ?? manifest.revision;
   switch (revision) {
     case "gh-super-a-wb-01":
-    case "gh-super-a-wb-02": return "waterbomb";
+    case "gh-super-a-wb-02":
+    case "gh-super-a-wb-02-h112": return "waterbomb";
     case "gh-super-a-miura-01": return "miura";
     case "gh-super-a-yoshimura-01": return "yoshimura";
   }
@@ -430,9 +443,27 @@ export function readCmfProject(value: unknown): CmfProject {
   }
   const view = CMF_VIEWS.find(view => view.id === raw.view)?.id;
   if (!view || (view === "upperDetail" && manifest.version === 1)) throw new Error("存档中的评审视角无效。");
+  let journey: JourneyBookmark | undefined;
+  if (raw.journey !== undefined) {
+    const { fold: storedFold, feature, step, editing, variant, editorRegion } = object(raw.journey);
+    const fold = shoeFold(manifest);
+    if (manifest.version !== 2 || !fold || storedFold !== fold ||
+        (step !== "sketch" && step !== "solid" && step !== "cmf") ||
+        typeof editing !== "boolean" || (editing && step !== "cmf") ||
+        (variant !== undefined && variant !== "A" && variant !== "B") ||
+        (editorRegion !== undefined && (!editing || typeof editorRegion !== "string" ||
+          !manifest.regions.some(region => region.id === editorRegion)))) {
+      throw new Error("存档中的设计演进位置无效。");
+    }
+    journey = {
+      fold, feature: checkedText(feature, "追踪部位", ID), step, editing,
+      ...(variant && { variant }), ...(editorRegion && { editorRegion }),
+    };
+  }
   return {
     format: CMF_FORMAT, version: manifest.version, asset: { manifest, glbBase64 },
     variants: { A: readVariant("A"), B: readVariant("B") }, view,
+    ...(journey && { journey }),
   };
 }
 

@@ -7,6 +7,7 @@ import {
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { disposeAssetScene } from "./cmfAsset.ts";
+import { traceFocus, type CmfFaceRange } from "./cmfFocus.ts";
 import {
   FINISHES, MATERIALS, VARIANT_IDS, isKnitMaterial, shoeFold, variantTitle,
   type CmfAssignment, type CmfLayer, type CmfProject, type CmfView, type MaterialPreset, type VariantId,
@@ -99,14 +100,25 @@ function tiles(width: number, height: number, stacked: boolean, count: number): 
 type ViewerModels =
   | { kind: "cmf"; scene: Group; onPick: (variant: VariantId, region: string) => void }
   | { kind: "forms"; entries: readonly { scene: Group; label: string; revision: string }[];
-      assignments: Record<string, CmfAssignment> };
+      assignments: Record<string, CmfAssignment> }
+  | { kind: "preview"; scene: Group; detail: boolean; ranges: readonly CmfFaceRange[]; variant: VariantId; highlighted: boolean };
 
 export function createCmfViewer(host: HTMLDivElement, models: ViewerModels, initial: CmfProject) {
+  const preview = models.kind === "preview" ? models : null;
   const renderer = new WebGLRenderer({ antialias: true, alpha: false });
+  let focus;
+  try {
+    focus = preview ? traceFocus(preview.scene, preview.ranges) : null;
+  } catch (error) {
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw error;
+  }
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.domElement.setAttribute("aria-label", models.kind === "forms" ? "三款折纸整鞋同色预览" :
+  renderer.domElement.setAttribute("aria-label", preview ? (preview.detail ? "GH 局部实体，高亮追踪部位" : "整鞋 CMF 预览") :
+    models.kind === "forms" ? "三款折纸整鞋同色预览" :
     initial.asset.manifest.assembly ? "同步旋转的两套整鞋预览" : "同步旋转的两套鞋底预览");
   host.append(renderer.domElement);
 
@@ -127,12 +139,21 @@ export function createCmfViewer(host: HTMLDivElement, models: ViewerModels, init
   fill.position.set(0.38, 0.27, -0.42);
   scene.add(key, fill);
 
-  const sources = models.kind === "forms" ? models.entries.map(entry => entry.scene) : VARIANT_IDS.map(() => models.scene);
+  const sources = models.kind === "forms" ? models.entries.map(entry => entry.scene) :
+    models.kind === "preview" ? [models.scene] : VARIANT_IDS.map(() => models.scene);
   const count = sources.length;
   const bounds = sources.reduce((box, source) => box.union(new Box3().setFromObject(source)), new Box3());
   const span = bounds.getSize(new Vector3());
   const midpoint = bounds.getCenter(new Vector3());
   const offset = new Vector3(-midpoint.x, -bounds.min.y, -midpoint.z);
+  const fitBounds = (preview?.detail && focus ? focus.bounds.clone().expandByVector(new Vector3(0.008, 0.010, 0.002))
+    : bounds.clone()).translate(offset);
+  const highlightMaterial = focus ? new MeshBasicMaterial({
+    color: "#f38a46", opacity: preview?.detail ? 0.52 : 0.46, transparent: true, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false,
+  }) : null;
+  let previewVariant = preview?.variant ?? "A";
+  const highlights: Mesh[] = [];
   const shadow = contactShadow(span.x, span.z);
   scene.add(shadow);
 
@@ -150,6 +171,10 @@ export function createCmfViewer(host: HTMLDivElement, models: ViewerModels, init
       if (!(node instanceof Mesh)) return;
       const region = String(node.userData.cmfRegion);
       const layer = node.userData.cmfLayer as CmfLayer;
+      if (preview?.detail && region.startsWith("upper.")) {
+        node.visible = false;
+        return;
+      }
       const mask = node.material instanceof MeshStandardMaterial ? node.material.map : null;
       const material = new MeshPhysicalMaterial({ metalness: 0, envMapIntensity: 0.8 });
       if (layer === "film" || layer === "print") {
@@ -174,6 +199,13 @@ export function createCmfViewer(host: HTMLDivElement, models: ViewerModels, init
       node.material = material;
       parts.push({ region, layer, mesh: node, material });
     });
+    for (const overlay of focus?.overlays ?? []) {
+      const mesh = new Mesh(overlay.geometry, highlightMaterial!);
+      mesh.renderOrder = 4;
+      mesh.visible = preview!.highlighted;
+      root.getObjectByName(overlay.node)!.add(mesh);
+      highlights.push(mesh);
+    }
     scene.add(root);
     return { root, parts };
   });
@@ -213,9 +245,9 @@ export function createCmfViewer(host: HTMLDivElement, models: ViewerModels, init
     const halfX = Math.tan(camera.fov * Math.PI / 360) * panel.width / panel.height;
     const halfY = Math.tan(camera.fov * Math.PI / 360);
     let distance = 0;
-    for (const x of [-span.x / 2, span.x / 2]) {
-      for (const y of [0, span.y]) {
-        for (const z of [-span.z / 2, span.z / 2]) {
+    for (const x of [fitBounds.min.x, fitBounds.max.x]) {
+      for (const y of [fitBounds.min.y, fitBounds.max.y]) {
+        for (const z of [fitBounds.min.z, fitBounds.max.z]) {
           const corner = new Vector3(x, y, z).sub(target);
           const fit = Math.max(Math.abs(corner.dot(right)) / halfX, Math.abs(corner.dot(up)) / halfY);
           distance = Math.max(distance, corner.dot(direction) + fit);
@@ -241,9 +273,13 @@ export function createCmfViewer(host: HTMLDivElement, models: ViewerModels, init
       direction.set(0.3, 0.68, 1);
       controls.target.set(span.x * 0.24, span.y * 0.52, span.z * 0.13);
     }
+    if (preview?.detail) {
+      fitBounds.getCenter(controls.target);
+      direction.set(-0.075, 0.13, 1);
+    }
     direction.normalize();
     const panel = tiles(Math.max(2, size.width), Math.max(2, size.height), stacked, count)[0];
-    const zoom = view === "detail" ? 0.60 : view === "upperDetail" ? 0.59 : 1;
+    const zoom = preview?.detail ? 0.94 : view === "detail" ? 0.60 : view === "upperDetail" ? 0.59 : 1;
     const distance = cameraDistance(direction, controls.target, panel) * zoom;
     camera.position.copy(controls.target).addScaledVector(direction, distance);
     camera.lookAt(controls.target);
@@ -302,8 +338,14 @@ export function createCmfViewer(host: HTMLDivElement, models: ViewerModels, init
   function update(project: CmfProject) {
     lastProject = project;
     frames.forEach(({ parts }, index) => {
-      const palette = models.kind === "forms" ? models.assignments : project.variants[VARIANT_IDS[index]].assignments;
+      const palette = models.kind === "forms" ? models.assignments :
+        project.variants[preview ? previewVariant : VARIANT_IDS[index]].assignments;
       for (const part of parts) {
+        if (preview?.detail) {
+          part.material.color.set(part.region === "outsole.rubber" ? "#8b857a" : "#d7d3c8");
+          part.material.roughness = 0.82;
+          continue;
+        }
         const assignment = palette[part.region];
         if (part.layer === "base") applyMaterial(part.material, assignment);
         else applyProcess(part, assignment);
@@ -453,6 +495,12 @@ export function createCmfViewer(host: HTMLDivElement, models: ViewerModels, init
 
   return {
     update,
+    setPreview: (variant: VariantId, highlighted: boolean) => {
+      if (!preview) return;
+      previewVariant = variant;
+      for (const overlay of highlights) overlay.visible = highlighted;
+      update(lastProject);
+    },
     resetView: () => { changeView(lastProject.view); render(); },
     comparisonPng,
     dispose: () => {
@@ -473,7 +521,9 @@ export function createCmfViewer(host: HTMLDivElement, models: ViewerModels, init
       shadow.material.dispose();
       shadow.geometry.dispose();
       environment.dispose();
-      new Set(sources).forEach(disposeAssetScene);
+      for (const overlay of focus?.overlays ?? []) overlay.geometry.dispose();
+      highlightMaterial?.dispose();
+      if (!preview) new Set(sources).forEach(disposeAssetScene);
       renderer.dispose();
       renderer.forceContextLoss();
     },

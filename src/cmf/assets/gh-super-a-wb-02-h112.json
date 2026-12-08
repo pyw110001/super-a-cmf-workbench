@@ -1,0 +1,112 @@
+{
+  "dimensionsMm": {
+    "height": 47.600000000000001,
+    "length": 280.0,
+    "width": 105.0
+  },
+  "file": "gh-super-a-wb-02-h112.glb",
+  "format": "water-bomb-cmf-asset",
+  "id": "super-a-waterbomb-sole",
+  "orientation": {
+    "lateral": "+Z",
+    "toe": "+X",
+    "unit": "m",
+    "up": "+Y"
+  },
+  "regions": [
+    {
+      "faceCount": 7680,
+      "id": "midsole.shell",
+      "label": "上下承托",
+      "nodes": [
+        "cmf_midsole_shell"
+      ],
+      "sourceParts": {
+        "C01": 3840,
+        "C02": 3840
+      }
+    },
+    {
+      "faceCount": 632,
+      "id": "midsole.folds",
+      "label": "后跟水雷折",
+      "nodes": [
+        "cmf_midsole_folds"
+      ],
+      "sourceParts": {
+        "W01": 256,
+        "W02": 256,
+        "WB01": 60,
+        "WB02": 60
+      }
+    },
+    {
+      "faceCount": 498,
+      "id": "midsole.window",
+      "label": "贯通孔与浅凹壁",
+      "nodes": [
+        "cmf_midsole_window"
+      ],
+      "sourceParts": {
+        "A01": 70,
+        "F01": 220,
+        "W01": 64,
+        "W02": 64,
+        "WB01": 40,
+        "WB02": 40
+      }
+    },
+    {
+      "faceCount": 1050,
+      "id": "midsole.bridge",
+      "label": "中足 A 字桥",
+      "nodes": [
+        "cmf_midsole_bridge"
+      ],
+      "sourceParts": {
+        "A01": 1050
+      }
+    },
+    {
+      "faceCount": 2756,
+      "id": "midsole.forefoot",
+      "label": "其余折面",
+      "nodes": [
+        "cmf_midsole_forefoot"
+      ],
+      "sourceParts": {
+        "F01": 2756
+      }
+    },
+    {
+      "faceCount": 4608,
+      "id": "outsole.rubber",
+      "label": "分段橡胶外底",
+      "nodes": [
+        "cmf_outsole_rubber"
+      ],
+      "sourceParts": {
+        "R01": 544,
+        "R02": 512,
+        "R03": 576,
+        "R04": 480,
+        "R05": 512,
+        "R06": 544,
+        "R07": 512,
+        "R08": 416,
+        "R09": 384,
+        "R10": 128
+      }
+    }
+  ],
+  "revision": "gh-super-a-wb-02-h112",
+  "sha256": "e24fdc61d7661578243e7e7091759bb32b7bb077236a486c0ad37dafabe0bf25",
+  "source": {
+    "displacementMm": 0,
+    "file": "SUPER A Waterbomb 02 H112.gh",
+    "rhinoVersion": "8.18.25098.11001",
+    "sha256": "b3a835528d3daf4e38eb23c559ea3b31e4ff820fe9b73244bce0e2bc08dd788b",
+    "variant": "SUPER A 水雷折 · 后跟开窗 1.12×"
+  },
+  "version": 1
+}
